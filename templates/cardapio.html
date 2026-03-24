@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bier Burguer - Cardápio</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; margin: 0; padding: 20px; }
+        header { text-align: center; border-bottom: 2px solid #ffcc00; padding-bottom: 10px; }
+        h1 { color: #ffcc00; margin: 0; }
+        
+        /* Centraliza o cardápio e limita a largura */
+        #cardapio { max-width: 500px; margin: 0 auto; }
+
+        /* Estilo do Card */
+        .card { 
+            background: #333; 
+            border-radius: 15px; 
+            margin-top: 20px; 
+            overflow: hidden; /* Garante que a foto não saia da borda arredondada */
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* AJUSTE DA IMAGEM: Aqui resolvemos o tamanho grande */
+        .card img {
+            width: 100%;
+            height: 250px;       /* Altura fixa para todas as fotos */
+            object-fit: cover;   /* Faz a foto caber sem esticar ou sobrar */
+        }
+
+        .card-content { padding: 15px; }
+        .preco { color: #ffcc00; font-weight: bold; font-size: 1.4rem; }
+        
+        .btn-whats { 
+            background: #25d366; 
+            color: white; 
+            text-decoration: none; 
+            text-align: center; 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin-top: 15px; 
+            font-weight: bold;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍺 BIER BURGUER</h1>
+        <p>Peça o seu burger pelo link!</p>
+    </header>
+
+    <div id="cardapio">
+        {% for p in produtos %}
+        <div class="card">
+            <!-- Imagem do Burger -->
+            <img src="{{ url_for('static', filename='img/' + p.imagem) }}" alt="{{ p.nome }}">
+            
+            <div class="card-content">
+                <h3>{{ p.nome }}</h3>
+                <p>{{ p.descricao }}</p>
+                <span class="preco">R$ {{ "%.2f"|format(p.preco) }}</span>
+                <a href="https://wa.me um {{ p.nome }}" class="btn-whats">Pedir agora</a>
+            </div>
+        </div>
+        {% endfor %} <!-- ESSA É A LINHA QUE ESTAVA FALTANDO! -->
+    </div>
+</body>
+</html>
+            

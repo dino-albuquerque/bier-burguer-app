@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Bier Burguer</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+        form { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        input { display: block; margin-bottom: 10px; width: 100%; padding: 8px; }
+        table { width: 100%; background: white; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .btn-del { color: red; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Gerenciar Bier Burguer</h1>
+    
+    <!-- Procure a linha do form e mude para esta (importante o enctype) -->
+<form action="/add" method="POST" enctype="multipart/form-data">
+    <input type="text" name="nome" placeholder="Nome do Burger" required>
+    <input type="text" name="descricao" placeholder="Descrição" required>
+    <input type="number" step="0.01" name="preco" placeholder="Preço" required>
+    
+    <!-- Novo campo para a foto -->
+    <label>Foto do Burger:</label>
+    <input type="file" name="foto" accept="image/*" required>
+    
+    <button type="submit">Cadastrar Produto</button>
+</form>
+
+
+    <table>
+        <tr><th>Nome</th><th>Preço</th><th>Ação</th></tr>
+        {% for p in produtos %}
+        <tr>
+            <td>{{ p.nome }}</td>
+            <td>R$ {{ p.preco }}</td>
+            <td><a href="/delete/{{ p.id }}" class="btn-del">Excluir</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">⬅ Voltar para o Cardápio</a>
+</body>
+</html>

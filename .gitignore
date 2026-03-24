@@ -1,0 +1,14 @@
+# Ignorar o ambiente virtual (muito pesado para o GitHub)
+venv/
+
+# Ignorar arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Ignorar o banco de dados local (se você usar SQLite no futuro)
+*.db
+
+# Ignorar as fotos que você subiu (opcional, para não lotar seu GitHub)
+static/img/*
+!static/img/.gitkeep
+    
